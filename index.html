@@ -753,6 +753,7 @@ html:not(.js) .tabs{display:none}
 .nb{white-space:nowrap}
 .hole{margin:0 4px}
 </style>
+<style>@media(min-width:760px){.host.dias{grid-template-columns:1fr;max-width:760px}.host p{padding:8px 14px}}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -869,7 +870,7 @@ html:not(.js) .tabs{display:none}
   <div class="sec-head center"><h2 class="h2 split-h">Что встанет на пустое место?</h2><p class="lead">Три начала из твоего PDF. Нажми на ответ.</p></div>
   <div class="fill"><div class="fq" data-ok="0" data-say-full="I enjoy reading in the evening."><p lang="en">I enjoy <span class="hole">?</span> in the evening.</p><div class="ops"><button type="button" lang="en">reading</button><button type="button" lang="en">read</button><button type="button" lang="en">to read</button></div><small class="why">После enjoy только -ing</small></div><div class="fq" data-ok="1" data-say-full="I&#x27;ve decided to practise every day."><p lang="en">I&#x27;ve decided to <span class="hole">?</span> every day.</p><div class="ops"><button type="button" lang="en">practising</button><button type="button" lang="en">practise</button></div><small class="why">После decided to глагол без -ing</small></div><div class="fq" data-ok="1" data-say-full="I&#x27;m looking forward to seeing you."><p lang="en">I&#x27;m looking forward to <span class="hole">?</span> you.</p><div class="ops"><button type="button" lang="en">see</button><button type="button" lang="en">seeing</button></div><small class="why">Здесь после to стоит -ing</small></div></div>
   <div class="pains"><div class="pain"><i>🧩</i><b>Слово знаешь, а форму нет</b></div><div class="pain"><i>🔍</i><b>Форма верная, а слова нет</b></div><div class="pain"><i>🪞</i><b>Фраза готова, а проверить не на ком</b></div></div>
-  <div class="host dias"><img src="media/dias.webp" width="1280" height="720" alt="Диас на фоне зеленого склона в Италии" loading="lazy"><p>Я Диас. Из аула Казыгурт, учусь в Sapienza в Риме, IELTS 7.5. Я заметил: начало фразы запоминается быстро, а застреваешь на том, <b>что поставить после него</b>. Под это я и собрал Dias English.</p></div>
+  <div class="host dias"><p>Я Диас. Из аула Казыгурт, учусь в Sapienza в Риме, IELTS 7.5. Я заметил: начало фразы запоминается быстро, а застреваешь на том, <b>что поставить после него</b>. Под это я и собрал Dias English.</p></div>
 </section>
 
 <section class="board sky" id="inside">
@@ -1081,7 +1082,6 @@ function pdfInit(){
   if($('.hole')) G.to('.hole', {scale:1.08, duration:.6, ease:'sine.inOut', yoyo:true, repeat:7, stagger:.2, scrollTrigger:{trigger:'.fill', start:'top 75%', once:true}});
   /* Тимур: чай поднимается в стаканах за прокруткой */
   $$('.tea-c').forEach(function(c){ G.timeline({scrollTrigger:{trigger:c, start:'top 88%', end:'top 45%', scrub:.6}}).fromTo($('.tea', c), {y:92}, {y:0, duration:1, ease:'none'}, 0).from($('.vr', c), {scale:.4, opacity:0, transformOrigin:'0% 50%', duration:.3, ease:'back.out(2)'}, .7); });
-  G.fromTo('.host img', {y:40, rotation:-2.5, scale:.94}, {y:0, rotation:0, scale:1, ease:'none', scrollTrigger:{trigger:'.host', start:'top 95%', end:'top 45%', scrub:.6}});
   G.utils.toArray('.dl .land').forEach(function(l){ G.fromTo(l, {yPercent:-5, scale:1.1}, {yPercent:5, scale:1.1, ease:'none', scrollTrigger:{trigger:l, start:'top bottom', end:'bottom top', scrub:true}}); });
   G.from('.pain', {rotation:function(i){ return [-5,4,-3][i]; }, y:26, opacity:0, duration:.6, ease:'back.out(1.8)', stagger:.12, scrollTrigger:{trigger:'.pains', start:'top 90%', once:true}});
   /* вопрос едет к своему разделу */
